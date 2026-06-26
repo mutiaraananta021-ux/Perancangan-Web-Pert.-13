@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perpustakaan Web - Fitur Like</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #eef2f3;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 30px;
+        }
+        .book-container {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .book-card {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            width: 260px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.2s;
+        }
+        .book-card:hover {
+            transform: translateY(-5px);
+        }
+        .book-title {
+            font-size: 20px;
+            color: #333;
+            margin: 10px 0;
+        }
+        .book-author {
+            font-size: 14px;
+            color: #7f8c8d;
+            margin-bottom: 20px;
+        }
+        .action-container {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+        }
+        .btn-like {
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: background 0.2s;
+        }
+        .btn-like:hover {
+            background-color: #c0392b;
+        }
+        .like-count {
+            background-color: white;
+            color: #e74c3c;
+            padding: 2px 7px;
+            border-radius: 50%;
+            font-size: 12px;
+        }
+        .bookmark-status {
+            font-size: 14px;
+            color: #2bc4b6;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Katalog Buku Perpustakaan</h1>
+
+    <div class="book-container">
+        <div class="book-card">
+            <h3 class="book-title">Pemrograman Python</h3>
+            <p class="book-author">Oleh: Andi Wijaya</p>
+            <div class="action-container">
+                <span class="bookmark-status">🔖 Bookmarked</span>
+                <button class="btn-like" onclick="likeBook('like1')">
+                    ❤️ Like <span class="like-count" id="like1">0</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="book-card">
+            <h3 class="book-title">Dasar-Dasar HTML & CSS</h3>
+            <p class="book-author">Oleh: Budi Santoso</p>
+            <div class="action-container">
+                <span class="bookmark-status">🔖 Bookmarked</span>
+                <button class="btn-like" onclick="likeBook('like2')">
+                    ❤️ Like <span class="like-count" id="like2">0</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="book-card">
+            <h3 class="book-title">Logika & Algoritma</h3>
+            <p class="book-author">Oleh: Citra Lestari</p>
+            <div class="action-container">
+                <span class="bookmark-status">🔖 Bookmarked</span>
+                <button class="btn-like" onclick="likeBook('like3')">
+                    ❤️ Like <span class="like-count" id="like3">0</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function getRandomLike(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+
+        window.onload = function() {
+            document.getElementById('like1').innerText = getRandomLike(0, 10);
+            document.getElementById('like2').innerText = getRandomLike(0, 10);
+            document.getElementById('like3').innerText = getRandomLike(0, 10);
+        };
+        function likeBook(idElemen) {
+            const elemenLike = document.getElementById(idElemen);
+            let currentLikes = parseInt(elemenLike.innerText);
+            elemenLike.innerText = currentLikes + 1;
+        }
+    </script>
+
+</body>
+</html>
